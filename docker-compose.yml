@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "3000:80"
+    environment:
+      - NODE_ENV=production
+    volumes:
+      - ./build:/usr/share/nginx/html
+
+  # Firebase emulator (optional for development)
+  firebase:
+    image: andreysenov/firebase-tools
+    ports:
+      - "9000:9000"  # Firestore
+      - "9099:9099"  # Auth
+      - "5001:5001"  # Functions
+    volumes:
+      - ./firebase.json:/firebase.json
+      - ./.firebaserc:/.firebaserc
+    command: firebase emulators:start --host 0.0.0.0
